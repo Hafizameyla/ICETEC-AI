@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hero Nelayan - ICETEC-AI Smart Hybrid Cooler</title>
+    <meta
+      name="description"
+      content="ICETEC-AI adalah smart hybrid cooler berbasis AI dan energi surya untuk menjaga mutu tangkapan, menghemat es, dan meningkatkan efisiensi ekonomi nelayan pesisir."
+    >
+    <meta name="theme-color" content="#071D35">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Hero Nelayan">
+    <meta property="og:title" content="Hero Nelayan - ICETEC-AI Smart Hybrid Cooler">
+    <meta
+      property="og:description"
+      content="ICETEC-AI adalah smart hybrid cooler berbasis AI dan energi surya untuk menjaga mutu tangkapan, menghemat es, dan meningkatkan efisiensi ekonomi nelayan pesisir."
+    >
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png">
+    <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+    <link rel="preload" href="assets/brand/fonts/PlusJakartaSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=modern-1">
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5" rx=".5"/><path d="M9.5 2.5V6M14.5 2.5V6M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></symbol>
+      <symbol id="i-fish" viewBox="0 0 24 24"><path d="M2.5 12c2.6-3.7 6.2-5.5 10-5.5 2.4 0 4.4.9 6 2.4L21.5 6v12l-3-2.9c-1.6 1.5-3.6 2.4-6 2.4-3.8 0-7.4-1.8-10-5.5z"/><path d="M7.5 11.2v.1"/></symbol>
+      <symbol id="i-ice" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/><path d="m9.4 4 2.6 2 2.6-2M9.4 20l2.6-2 2.6 2M4.1 10.4l3.1-.9-.9-3.1M19.9 13.6l-3.1.9.9 3.1M4.1 13.6l3.1.9-.9 3.1M19.9 10.4l-3.1-.9.9-3.1"/></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="m4 15 5-5 4 3.5L20 6"/><path d="M15 6h5v5"/></symbol>
+      <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.8V4.5a2 2 0 0 0-4 0v10.3a4 4 0 1 0 4 0z"/><path d="M12 9v7"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+      <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="7" width="16.5" height="10" rx="2"/><path d="M22 10.5v3M6.5 10.5v3M10 10.5v3"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2.5 4.5 14H11l-1 7.5L18.5 10H12l1-7.5z"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 19.5 6v5.6c0 4.6-3.2 8.4-7.5 9.6-4.3-1.2-7.5-5-7.5-9.6V6L12 2.8z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 16.5a4.5 4.5 0 0 0-.9-8.9 6 6 0 0 0-11.4 1.7A3.6 3.6 0 0 0 6 16.5"/><path d="M8.5 19v2M12 17.5v3.5M15.5 19v2"/></symbol>
+      <symbol id="i-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="#home" aria-label="Hero Nelayan, kembali ke atas">
+          <img src="assets/brand/logo-blue-mark.png" alt="" class="brand-mark" width="40" height="34">
+          <span>Hero Nelayan</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Navigasi utama" data-nav>
+          <ul class="nav-list">
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#produk">Produk</a></li>
+            <li><a href="#fitur">Fitur AI</a></li>
+            <li><a href="#harga">Harga</a></li>
+            <li><a href="#tim">Tim</a></li>
+          </ul>
+          <span class="nav-indicator" aria-hidden="true" data-nav-indicator></span>
+          <a class="button button-primary nav-cta" href="#pesan">Pesan Unit</a>
+        </nav>
+        <button class="nav-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-lockup">
+              <strong>ICETEC-AI</strong>
+              <span class="eyebrow">Maritime-tech for small scale fisheries</span>
+            </p>
+            <h1 id="hero-title"><span>Tangkapan</span> <span>tetap segar,</span> <span>es lebih hemat.</span></h1>
+            <p class="hero-lead">
+              Smart hybrid cooler berbasis AI yang menjaga tangkapan tetap segar,
+              menghemat es, dan membuat keputusan pendinginan lebih terukur saat melaut.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary button-lg" href="#pesan">
+                Ajukan Pemesanan
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+              <a class="button button-secondary button-lg" href="#produk">
+                <svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg>
+                Lihat Teknologi
+              </a>
+            </div>
+            <div class="hero-proof" role="group" aria-label="Ringkasan dampak">
+              <div>
+                <strong>Rp2,4 jt</strong>
+                <span>hemat es per bulan</span>
+              </div>
+              <div>
+                <strong>54,5%</strong>
+                <span>annual ROI</span>
+              </div>
+              <div>
+                <strong>56,74%</strong>
+                <span>reduksi emisi</span>
+              </div>
+            </div>
+            <p class="hero-note">Angka estimasi dan proyeksi, bukan hasil implementasi aktual.</p>
+          </div>
+
+          <figure class="hero-visual" data-showcase>
+            <div class="hero-stage">
+              <div class="showcase-switch" role="group" aria-label="Pilih tampilan render">
+                <button type="button" aria-pressed="true" data-view-btn="unit">Unit</button>
+                <button type="button" aria-pressed="false" data-view-btn="kapal">Di kapal</button>
+              </div>
+              <picture class="showcase-view view-unit is-active" data-view="unit">
+                <source type="image/webp" srcset="assets/product/product-blue-render-transparent.webp">
+                <img src="assets/product/product-blue-render-transparent.png" alt="Render produk ICETEC-AI berwarna biru" width="696" height="550" fetchpriority="high" decoding="async">
+              </picture>
+              <picture class="showcase-view view-boat" data-view="kapal" aria-hidden="true">
+                <source type="image/webp" srcset="assets/product/boat-implementation-render-transparent.webp">
+                <img src="assets/product/boat-implementation-render-transparent.png" alt="Render ICETEC-AI dipasang pada kapal nelayan dengan panel surya" width="1600" height="587" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption>
+              Retrofit smart cooling lid untuk box ikan nelayan, didukung sensor, Peltier, AI, baterai, dan panel surya.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="facts" aria-label="Sorotan ICETEC-AI">
+        <div class="container facts-grid">
+          <div class="fact">
+            <span>Target pengguna</span>
+            <strong>Nelayan kecil <span class="nobr">&lt;10 GT</span></strong>
+          </div>
+          <div class="fact">
+            <span>Model akses</span>
+            <strong>Beli, sewa, <span class="nobr">rent-to-own</span></strong>
+          </div>
+          <div class="fact">
+            <span>Energi</span>
+            <strong>Panel surya 150 Wp</strong>
+          </div>
+          <div class="fact">
+            <span>Validasi awal</span>
+            <strong>Tambaklorok, Semarang</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-problem" id="problem" aria-labelledby="problem-title">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">The problem</p>
+            <div class="section-head-main">
+              <h2 id="problem-title">Ketika es habis, nilai tangkapan ikut mencair.</h2>
+              <p>
+                Produksi perikanan tangkap Indonesia terus naik, namun nelayan kecil masih
+                mengandalkan perkiraan manual untuk membawa es dan menjaga suhu ikan.
+              </p>
+            </div>
+          </header>
+          <div class="problem-grid" data-reveal-group>
+            <article class="problem-item" data-reveal>
+              <svg class="icon" aria-hidden="true"><use href="#i-fish"/></svg>
+              <h3>Kualitas ikan menurun</h3>
+              <p>Kesegaran hasil tangkapan turun selama perjalanan melaut dan saat suhu penyimpanan tidak stabil.</p>
+            </article>
+            <article class="problem-item" data-reveal>
+              <svg class="icon" aria-hidden="true"><use href="#i-ice"/></svg>
+              <h3>Es sulit diprediksi</h3>
+              <p>Kebutuhan es berubah mengikuti durasi pelayaran, cuaca, dan hasil tangkapan yang tidak pasti.</p>
+            </article>
+            <article class="problem-item" data-reveal>
+              <svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg>
+              <h3>Biaya operasional naik</h3>
+              <p>Es berlebih menambah biaya dan beban kapal, sedangkan es kurang membuat mutu ikan berisiko turun.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark section-validation" id="validasi" aria-labelledby="validasi-title">
+        <div class="container validation-grid">
+          <div class="validation-copy" data-reveal>
+            <p class="eyebrow">Validasi lapangan</p>
+            <h2 id="validasi-title">Masalahnya nyata, terlihat langsung di dermaga.</h2>
+            <p class="validation-lead">
+              Survei dan wawancara dilakukan di Kampung Nelayan Maju Tambaklorok,
+              Kota Semarang, pada 7 Juni 2026 terhadap 17 nelayan.
+            </p>
+            <div class="survey" role="group" aria-label="Hasil survei nelayan" data-bars>
+              <div class="survey-row" style="--value:82%">
+                <strong>82%</strong>
+                <span>Kesulitan menentukan jumlah es</span>
+                <i aria-hidden="true"></i>
+              </div>
+              <div class="survey-row" style="--value:76%">
+                <strong>76%</strong>
+                <span>Pernah kekurangan es</span>
+                <i aria-hidden="true"></i>
+              </div>
+              <div class="survey-row" style="--value:68%">
+                <strong>68%</strong>
+                <span>Pernah membawa es berlebih</span>
+                <i aria-hidden="true"></i>
+              </div>
+              <div class="survey-row" style="--value:52%">
+                <strong>52%</strong>
+                <span>Penurunan kualitas akibat kurang es</span>
+                <i aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+          <div class="validation-gallery" data-reveal>
+            <figure class="vg-photo vg-main">
+              <picture>
+                <source type="image/webp" srcset="assets/field/box-es-konvensional.webp">
+                <img src="assets/field/box-es-konvensional.jpg" alt="Box es konvensional yang digunakan nelayan" width="1600" height="900" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+            <figure class="vg-photo">
+              <picture>
+                <source type="image/webp" srcset="assets/field/wawancara-nelayan-dermaga.webp">
+                <img src="assets/field/wawancara-nelayan-dermaga.jpg" alt="Wawancara dengan nelayan di dermaga" width="1600" height="900" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+            <figure class="vg-photo">
+              <picture>
+                <source type="image/webp" srcset="assets/field/foto-bersama-nelayan.webp">
+                <img src="assets/field/foto-bersama-nelayan.jpg" alt="Foto tim Hero Nelayan bersama tokoh nelayan" width="1280" height="960" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-solution" id="produk" aria-labelledby="produk-title">
+        <div class="container">
+          <div class="solution-grid">
+            <div class="solution-copy" data-reveal>
+              <p class="eyebrow">The solution</p>
+              <h2 id="produk-title">Smart Cooling Lid yang memperkuat box ikan yang sudah ada.</h2>
+              <p class="solution-lead">
+                ICETEC-AI dirancang sebagai solusi retrofit: nelayan tidak perlu mengganti
+                seluruh wadah penyimpanan. Perangkat ini menambahkan pendinginan aktif,
+                sensor, AI, dan energi surya ke sistem es batu yang sudah familier.
+              </p>
+            </div>
+            <ul class="feature-list" data-reveal>
+              <li>
+                <span class="feature-index">01</span>
+                <div>
+                  <h3>Hybrid Peltier</h3>
+                  <p>Es batu tetap menjadi pendingin utama, Peltier membantu menyerap panas dari ruang box.</p>
+                </div>
+              </li>
+              <li>
+                <span class="feature-index">02</span>
+                <div>
+                  <h3>Predictive AI</h3>
+                  <p>Sensor suhu membaca pola termal dan memprediksi sisa ketahanan es secara real-time.</p>
+                </div>
+              </li>
+              <li>
+                <span class="feature-index">03</span>
+                <div>
+                  <h3>Solar powered</h3>
+                  <p>Panel surya 150 Wp dan baterai 12V 50Ah membantu operasi mandiri saat di laut.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <figure class="solution-figure" data-reveal>
+            <picture>
+              <source type="image/webp" srcset="assets/product/boat-implementation-render-transparent.webp">
+              <img src="assets/product/boat-implementation-render-transparent.png" alt="Implementasi ICETEC-AI dengan panel surya pada kapal" width="1600" height="587" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Implementasi ICETEC-AI dengan panel surya pada kapal</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section-anatomy" aria-labelledby="anatomy-title">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Hybrid cooler box</p>
+            <div class="section-head-main">
+              <h2 id="anatomy-title">Pendinginan cerdas yang tetap dekat dengan kebiasaan nelayan.</h2>
+              <p>
+                ICETEC-AI menggabungkan es batu, Peltier, heatsink, fan, sensor,
+                dan kontrol otomatis untuk menjaga suhu lebih stabil.
+              </p>
+            </div>
+          </header>
+          <div class="anatomy-grid">
+            <figure class="anatomy-viewer" data-showcase data-reveal>
+              <div class="viewer-stage">
+                <picture class="showcase-view is-active" data-view="depan">
+                  <source type="image/webp" srcset="assets/product/internal-cutaway-front.webp">
+                  <img src="assets/product/internal-cutaway-front.jpeg" alt="Tampilan potongan internal ICETEC-AI dari depan" width="1262" height="693" loading="lazy" decoding="async">
+                </picture>
+                <picture class="showcase-view" data-view="samping" aria-hidden="true">
+                  <source type="image/webp" srcset="assets/product/internal-cutaway-side.webp">
+                  <img src="assets/product/internal-cutaway-side.jpeg" alt="Tampilan potongan internal ICETEC-AI dari samping" width="1327" height="683" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <figcaption class="viewer-bar">
+                <span>Tampilan potongan internal</span>
+                <span class="showcase-switch" role="group" aria-label="Pilih sudut pandang">
+                  <button type="button" aria-pressed="true" data-view-btn="depan">Depan</button>
+                  <button type="button" aria-pressed="false" data-view-btn="samping">Samping</button>
+                </span>
+              </figcaption>
+            </figure>
+            <ol class="process-list" data-reveal>
+              <li>
+                <h3>Es batu menjaga suhu awal</h3>
+                <p>Metode yang sudah digunakan nelayan tetap menjadi dasar operasi.</p>
+              </li>
+              <li>
+                <h3>Peltier menyerap panas</h3>
+                <p>Pendingin aktif menahan kenaikan suhu ketika box terpapar panas.</p>
+              </li>
+              <li>
+                <h3>Fan dan heatsink membuang panas</h3>
+                <p>Aliran udara membantu menjaga performa pendinginan sistem.</p>
+              </li>
+              <li>
+                <h3>LCD memberi keputusan cepat</h3>
+                <p>Status aman, waspada, dan darurat tampil sederhana untuk nelayan.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark section-ai" id="fitur" aria-labelledby="fitur-title">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Monitoring &amp; AI system</p>
+            <div class="section-head-main">
+              <h2 id="fitur-title">Informasi suhu, energi, dan prediksi es dalam satu layar.</h2>
+              <p>
+                Antarmuka LCD dibuat besar, kontras, dan mudah dipahami. Cocok untuk
+                pengambilan keputusan cepat di tengah pelayaran.
+              </p>
+            </div>
+          </header>
+          <div class="lcd-showcase" data-reveal>
+            <div class="lcd-tabs" role="tablist" aria-label="Tampilan LCD ICETEC-AI">
+              <button class="lcd-tab active" type="button" role="tab" aria-selected="true" aria-controls="lcd-panel" data-lcd="assets/lcd/beranda-dashboard-updated.png" data-lcd-webp="assets/lcd/beranda-dashboard-updated.webp" data-title="Beranda">Beranda</button>
+              <button class="lcd-tab" type="button" role="tab" aria-selected="false" aria-controls="lcd-panel" tabindex="-1" data-lcd="assets/lcd/menu-utama.png" data-lcd-webp="assets/lcd/menu-utama.webp" data-title="Menu Utama">Menu</button>
+              <button class="lcd-tab" type="button" role="tab" aria-selected="false" aria-controls="lcd-panel" tabindex="-1" data-lcd="assets/lcd/monitoring-suhu-updated.png" data-lcd-webp="assets/lcd/monitoring-suhu-updated.webp" data-title="Monitoring Suhu">Suhu</button>
+              <button class="lcd-tab" type="button" role="tab" aria-selected="false" aria-controls="lcd-panel" tabindex="-1" data-lcd="assets/lcd/prediksi-es.png" data-lcd-webp="assets/lcd/prediksi-es.webp" data-title="Prediksi Es">Prediksi Es</button>
+              <button class="lcd-tab" type="button" role="tab" aria-selected="false" aria-controls="lcd-panel" tabindex="-1" data-lcd="assets/lcd/mode-pendingin-updated.png" data-lcd-webp="assets/lcd/mode-pendingin-updated.webp" data-title="Mode Pendingin">Mode</button>
+              <button class="lcd-tab" type="button" role="tab" aria-selected="false" aria-controls="lcd-panel" tabindex="-1" data-lcd="assets/lcd/pemantauan-energi.png" data-lcd-webp="assets/lcd/pemantauan-energi.webp" data-title="Energi">Energi</button>
+              <button class="lcd-tab" type="button" role="tab" aria-selected="false" aria-controls="lcd-panel" tabindex="-1" data-lcd="assets/lcd/peringatan-suhu-updated.png" data-lcd-webp="assets/lcd/peringatan-suhu-updated.webp" data-title="Peringatan">Peringatan</button>
+              <button class="lcd-tab" type="button" role="tab" aria-selected="false" aria-controls="lcd-panel" tabindex="-1" data-lcd="assets/lcd/perawatan-bersihkan-panel.png" data-lcd-webp="assets/lcd/perawatan-bersihkan-panel.webp" data-title="Perawatan">Perawatan</button>
+            </div>
+            <figure class="lcd-frame" id="lcd-panel" role="tabpanel" aria-label="Layar LCD terpilih">
+              <div class="lcd-screen">
+                <picture class="lcd-layer is-active" data-lcd-layer>
+                  <source type="image/webp" srcset="assets/lcd/beranda-dashboard-updated.webp">
+                  <img src="assets/lcd/beranda-dashboard-updated.png" alt="Tampilan LCD ICETEC-AI - Beranda" width="1400" height="980" loading="lazy" decoding="async">
+                </picture>
+                <picture class="lcd-layer" data-lcd-layer aria-hidden="true">
+                  <source type="image/webp" srcset="assets/lcd/menu-utama.webp">
+                  <img src="assets/lcd/menu-utama.png" alt="" width="1400" height="980" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <figcaption class="lcd-caption">
+                <span class="lcd-title" data-lcd-caption aria-live="polite">Beranda</span>
+                <span class="lcd-count"><span data-lcd-index>1</span> / 8</span>
+                <span class="lcd-arrows">
+                  <button type="button" aria-label="Layar sebelumnya" data-lcd-prev><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+                  <button type="button" aria-label="Layar berikutnya" data-lcd-next><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+                </span>
+              </figcaption>
+            </figure>
+            <div class="ai-points">
+              <article>
+                <svg class="icon" aria-hidden="true"><use href="#i-thermo"/></svg>
+                <div>
+                  <h3>Dual sensor suhu</h3>
+                  <p>Monitoring suhu dalam box dan lingkungan luar.</p>
+                </div>
+              </article>
+              <article>
+                <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+                <div>
+                  <h3>Prediksi pencairan es</h3>
+                  <p>Estimasi sisa es dalam satuan jam dan rekomendasi mode.</p>
+                </div>
+              </article>
+              <article>
+                <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+                <div>
+                  <h3>Warning system</h3>
+                  <p>Peringatan visual dan buzzer saat suhu atau energi tidak normal.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-energy" aria-labelledby="energy-title">
+        <div class="container energy-grid">
+          <div class="energy-copy" data-reveal>
+            <p class="eyebrow">Renewable energy</p>
+            <h2 id="energy-title">Siap bekerja di laut tanpa bergantung listrik eksternal.</h2>
+            <p class="energy-lead">
+              Kombinasi panel surya dan baterai membantu menjaga kontinuitas operasi
+              perangkat, termasuk saat intensitas matahari menurun.
+            </p>
+          </div>
+          <div class="energy-panel" role="group" aria-label="Alur energi ICETEC-AI" data-reveal>
+            <ol class="energy-flow">
+              <li class="flow-step">
+                <svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>
+                <strong class="flow-value">150 Wp</strong>
+                <span class="flow-label">panel surya</span>
+              </li>
+              <li class="flow-step">
+                <svg class="icon" aria-hidden="true"><use href="#i-battery"/></svg>
+                <strong class="flow-value">12V 50Ah</strong>
+                <span class="flow-label">baterai</span>
+                <span class="flow-meta"><strong>600 Wh</strong> kapasitas energi</span>
+              </li>
+              <li class="flow-step flow-step-device">
+                <svg class="icon" aria-hidden="true"><use href="#i-ice"/></svg>
+                <strong class="flow-value"><span class="nobr">ICETEC-AI</span></strong>
+                <span class="flow-label">perangkat pendingin</span>
+              </li>
+            </ol>
+            <p class="flow-backup">
+              <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
+              <strong>17,78 jam</strong>
+              <span>backup tanpa matahari</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-market" aria-labelledby="market-title">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Market analysis</p>
+            <div class="section-head-main">
+              <h2 id="market-title">Dibangun untuk pasar yang besar, tetapi dimulai dari komunitas yang jelas.</h2>
+              <p>
+                Target awal ICETEC-AI adalah nelayan tradisional, koperasi nelayan,
+                distributor hasil laut, serta program institusional seperti KNMP dan CSR.
+              </p>
+            </div>
+          </header>
+          <div class="market-grid" data-reveal>
+            <article class="market-item" data-level="tam">
+              <svg class="market-glyph" viewBox="0 0 40 40" aria-hidden="true"><rect class="g-tam" x="1" y="1" width="38" height="38"/><rect class="g-sam" x="9" y="9" width="22" height="22"/><rect class="g-som" x="15" y="15" width="10" height="10"/></svg>
+              <span class="market-label">TAM</span>
+              <strong>Rp5,86 T</strong>
+              <p>Seluruh armada perikanan tangkap skala kecil di Indonesia.</p>
+            </article>
+            <article class="market-item" data-level="sam">
+              <svg class="market-glyph" viewBox="0 0 40 40" aria-hidden="true"><rect class="g-tam" x="1" y="1" width="38" height="38"/><rect class="g-sam" x="9" y="9" width="22" height="22"/><rect class="g-som" x="15" y="15" width="10" height="10"/></svg>
+              <span class="market-label">SAM</span>
+              <strong>Rp32,5 M</strong>
+              <p>65 lokasi prioritas Kampung Nelayan Merah Putih.</p>
+            </article>
+            <article class="market-item" data-level="som">
+              <svg class="market-glyph" viewBox="0 0 40 40" aria-hidden="true"><rect class="g-tam" x="1" y="1" width="38" height="38"/><rect class="g-sam" x="9" y="9" width="22" height="22"/><rect class="g-som" x="15" y="15" width="10" height="10"/></svg>
+              <span class="market-label">SOM</span>
+              <strong>Rp5 M</strong>
+              <p>1.000 unit pada 10 lokasi implementasi awal.</p>
+            </article>
+          </div>
+          <div class="roadmap" data-reveal data-bars>
+            <p class="roadmap-title">Target unit tiga tahun pertama</p>
+            <ol class="roadmap-list">
+              <li style="--units:25%">
+                <span>Tahun 1</span>
+                <strong>250 unit</strong>
+                <i aria-hidden="true"></i>
+                <p>Pilot di 3 lokasi KNMP dan validasi pengguna aktif.</p>
+              </li>
+              <li style="--units:60%">
+                <span>Tahun 2</span>
+                <strong>600 unit</strong>
+                <i aria-hidden="true"></i>
+                <p>Ekspansi melalui koperasi dan jaringan pesisir Jawa Tengah.</p>
+              </li>
+              <li style="--units:100%">
+                <span>Tahun 3</span>
+                <strong>1.000 unit</strong>
+                <i aria-hidden="true"></i>
+                <p>Target SOM tercapai melalui model koperasi dan institusi.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-pricing" id="harga" aria-labelledby="harga-title">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Revenue architecture</p>
+            <div class="section-head-main">
+              <h2 id="harga-title">Pilih model akses yang sesuai dengan kebutuhan nelayan dan koperasi.</h2>
+              <p>
+                ICETEC-AI dirancang agar tidak hanya bisa dibeli, tetapi juga dapat diakses
+                lewat sewa dan rent-to-own untuk menurunkan hambatan modal.
+              </p>
+            </div>
+          </header>
+          <div class="pricing-grid" data-reveal>
+            <article class="price-card" data-plan-card="Direct Sales">
+              <span class="plan-label">Beli langsung</span>
+              <h3>Direct Sales</h3>
+              <p class="price">Rp5.000.000<span>/unit</span></p>
+              <ul>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Untuk nelayan kecil &lt;10 GT</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Garansi 1 tahun</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Instalasi gratis</li>
+              </ul>
+              <button type="button" data-plan="Direct Sales" data-price="5000000" data-mode="one-time">Pilih paket</button>
+            </article>
+            <article class="price-card featured" data-plan-card="Rent-to-Own Koperasi">
+              <span class="plan-label">Paling cocok koperasi</span>
+              <h3>Rent-to-Own</h3>
+              <p class="price">Rp250.000<span>/unit/bulan</span></p>
+              <ul>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Kontrak 24 bulan</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Kepemilikan berpindah ke koperasi</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Maintenance ditanggung perusahaan</li>
+              </ul>
+              <button type="button" data-plan="Rent-to-Own Koperasi" data-price="250000" data-mode="monthly">Pilih paket</button>
+            </article>
+            <article class="price-card" data-plan-card="Rental Nelayan">
+              <span class="plan-label">Sewa fleksibel</span>
+              <h3>Rent to Fisherman</h3>
+              <p class="price">Rp300.000<span>/unit/bulan</span></p>
+              <ul>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Kepemilikan tetap perusahaan</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Maintenance termasuk</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Payback operasional sekitar 17 bulan</li>
+              </ul>
+              <button type="button" data-plan="Rental Nelayan" data-price="300000" data-mode="monthly">Pilih paket</button>
+            </article>
+            <article class="price-card" data-plan-card="B2G / Institutional">
+              <span class="plan-label">Bulk program</span>
+              <h3>B2G / Institutional</h3>
+              <p class="price">Rp4.800.000<span>/unit</span></p>
+              <ul>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Minimum 100 unit</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Cocok untuk KNMP, CSR, BUMN, LSM</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Training dan annual maintenance opsional</li>
+              </ul>
+              <button type="button" data-plan="B2G / Institutional" data-price="4800000" data-mode="one-time">Pilih paket</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark section-order" id="pesan" aria-labelledby="pesan-title">
+        <div class="container order-grid">
+          <div class="order-copy" data-reveal>
+            <p class="eyebrow">Pesan atau ajukan demo</p>
+            <h2 id="pesan-title">Bangun pilot project <span class="nobr">ICETEC-AI</span> untuk komunitas nelayan Anda.</h2>
+            <p class="order-lead">
+              Isi estimasi kebutuhan. Website akan membuat draft email pemesanan
+              otomatis yang dapat dikirim ke tim Hero Nelayan.
+            </p>
+            <div class="order-contact">
+              <a href="mailto:heronelayan.id@gmail.com">
+                <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                heronelayan.id@gmail.com
+              </a>
+              <span>
+                <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                Semarang, Jawa Tengah
+              </span>
+            </div>
+          </div>
+          <form class="order-form" data-order-form data-reveal>
+            <label>
+              Nama / Instansi
+              <input name="name" type="text" placeholder="Koperasi Mina Bahari" autocomplete="organization" required>
+            </label>
+            <label>
+              Kontak
+              <input name="contact" type="text" placeholder="Email atau nomor WhatsApp" required>
+            </label>
+            <label>
+              Paket
+              <select name="plan" data-plan-select>
+                <option value="Direct Sales" data-price="5000000" data-mode="one-time">Direct Sales - Rp5.000.000/unit</option>
+                <option value="Rent-to-Own Koperasi" data-price="250000" data-mode="monthly">Rent-to-Own - Rp250.000/unit/bulan</option>
+                <option value="Rental Nelayan" data-price="300000" data-mode="monthly">Rental - Rp300.000/unit/bulan</option>
+                <option value="B2G / Institutional" data-price="4800000" data-mode="one-time">B2G Bulk - Rp4.800.000/unit</option>
+              </select>
+            </label>
+            <div class="form-row">
+              <label>
+                Jumlah unit
+                <input name="units" type="number" min="1" value="10" inputmode="numeric" data-units>
+              </label>
+              <label>
+                Durasi bulan
+                <input name="months" type="number" min="1" value="12" inputmode="numeric" data-months>
+              </label>
+            </div>
+            <label>
+              Catatan kebutuhan
+              <textarea name="message" rows="4" placeholder="Contoh: pilot project koperasi, 3 kapal uji coba, butuh demo di dermaga."></textarea>
+            </label>
+            <div class="order-summary" aria-live="polite">
+              <span>Estimasi</span>
+              <strong data-estimate>Rp50.000.000</strong>
+              <small data-estimate-note>Perkiraan pembelian satu kali.</small>
+            </div>
+            <button class="button button-primary button-lg button-block" type="submit">
+              <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+              Buat Draft Email
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section section-gallery" aria-labelledby="gallery-title">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Field documentation</p>
+            <div class="section-head-main">
+              <h2 id="gallery-title">Teknologi yang lahir dari percakapan langsung dengan pesisir.</h2>
+            </div>
+          </header>
+          <div class="photo-grid" data-reveal>
+            <figure class="photo photo-tall">
+              <picture>
+                <source type="image/webp" srcset="assets/field/gerbang-kampung-nelayan-maju.webp">
+                <img src="assets/field/gerbang-kampung-nelayan-maju.jpg" alt="Gerbang Kampung Nelayan Maju Tambaklorok" width="1000" height="1778" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>Gerbang Kampung Nelayan Maju Tambaklorok</figcaption>
+            </figure>
+            <figure class="photo photo-wide">
+              <picture>
+                <source type="image/webp" srcset="assets/field/suasana-dermaga-kapal.webp">
+                <img src="assets/field/suasana-dermaga-kapal.jpg" alt="Suasana dermaga dan kapal nelayan" width="1600" height="900" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>Suasana dermaga dan kapal nelayan</figcaption>
+            </figure>
+            <figure class="photo photo-a">
+              <picture>
+                <source type="image/webp" srcset="assets/field/diskusi-di-kapal-nelayan.webp">
+                <img src="assets/field/diskusi-di-kapal-nelayan.jpg" alt="Diskusi tim dengan nelayan di kapal" width="1600" height="900" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>Diskusi tim dengan nelayan di kapal</figcaption>
+            </figure>
+            <figure class="photo photo-b">
+              <picture>
+                <source type="image/webp" srcset="assets/field/foto-bersama-nelayan.webp">
+                <img src="assets/field/foto-bersama-nelayan.jpg" alt="Tim Hero Nelayan bersama nelayan" width="1280" height="960" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>Tim Hero Nelayan bersama nelayan</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-team" id="tim" aria-labelledby="tim-title">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Our leadership</p>
+            <div class="section-head-main">
+              <h2 id="tim-title">Di Balik Inovasi <span class="nobr">ICETEC-AI</span></h2>
+              <p>Tim multidisiplin untuk teknologi, bisnis, dan operasi pesisir.</p>
+            </div>
+          </header>
+          <div class="team-grid" data-reveal-group>
+            <article class="member" data-reveal>
+              <div class="member-portrait">
+                <picture>
+                  <source type="image/webp" srcset="assets/team/khoirul-amar-transparent.webp">
+                  <img src="assets/team/khoirul-amar-transparent.png" alt="Potret Khoirul Amar, CEO Hero Nelayan" width="760" height="950" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="member-info">
+                <p class="member-role">CEO</p>
+                <h3 class="member-name">Khoirul Amar</h3>
+                <p class="member-title">Business Development Specialist</p>
+              </div>
+            </article>
+            <article class="member" data-reveal>
+              <div class="member-portrait">
+                <picture>
+                  <source type="image/webp" srcset="assets/team/hafiza-meyla-andini-transparent.webp">
+                  <img src="assets/team/hafiza-meyla-andini-transparent.png" alt="Potret Hafiza Meyla Andini, CTO Hero Nelayan" width="760" height="950" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="member-info">
+                <p class="member-role">CTO</p>
+                <h3 class="member-name">Hafiza Meyla Andini</h3>
+                <p class="member-title">Lead Embedded Systems Hardware Engineer</p>
+              </div>
+            </article>
+            <article class="member" data-reveal>
+              <div class="member-portrait">
+                <picture>
+                  <source type="image/webp" srcset="assets/team/marska-fakhri-mulyana-transparent.webp">
+                  <img src="assets/team/marska-fakhri-mulyana-transparent.png" alt="Potret Marska Fakhri Mulyana, COO Hero Nelayan" width="760" height="950" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="member-info">
+                <p class="member-role">COO</p>
+                <h3 class="member-name">Marska Fakhri Mulyana</h3>
+                <p class="member-title">Coastal Operations Specialist</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-risk" aria-labelledby="risk-title">
+        <div class="container risk-layout">
+          <header class="risk-head" data-reveal>
+            <p class="eyebrow">Risk management</p>
+            <h2 id="risk-title">Dirancang untuk kondisi nyata di laut.</h2>
+          </header>
+          <div class="risk-list" data-reveal>
+            <article class="risk-item">
+              <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>
+              <h3>Adaptasi teknologi</h3>
+              <p>Demo lapangan, panduan visual, dan edukasi rutin bersama tokoh nelayan.</p>
+            </article>
+            <article class="risk-item">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              <h3>Lingkungan laut ekstrem</h3>
+              <p>Desain modular, pelindung komponen, inspeksi berkala, dan sparepart siap ganti.</p>
+            </article>
+            <article class="risk-item">
+              <svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>
+              <h3>Cuaca tidak mendukung</h3>
+              <p>Baterai cadangan, mode hemat energi, dan kontrol adaptif untuk menjaga operasi.</p>
+            </article>
+            <article class="risk-item">
+              <svg class="icon" aria-hidden="true"><use href="#i-buoy"/></svg>
+              <h3>After-sales pesisir</h3>
+              <p>Koperasi menjadi hub layanan, inventaris, edukasi, dan pemeliharaan lokal.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand-light" href="#home">
+            <img src="assets/brand/logo-white-mark.png" alt="" class="brand-mark" width="40" height="34" loading="lazy">
+            <span>Hero Nelayan</span>
+          </a>
+          <p>Menjaga kesegaran tangkapan, mensejahterakan kehidupan pesisir nusantara.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Navigasi footer">
+          <p class="footer-heading">Navigasi</p>
+          <a href="#problem">Problem</a>
+          <a href="#produk">Produk</a>
+          <a href="#fitur">Fitur AI</a>
+          <a href="#harga">Harga</a>
+          <a href="#tim">Tim</a>
+        </nav>
+        <div class="footer-links">
+          <p class="footer-heading">Kontak</p>
+          <a href="mailto:heronelayan.id@gmail.com">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            heronelayan.id@gmail.com
+          </a>
+          <a href="https://www.heronelayan.com">
+            <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+            www.heronelayan.com
+          </a>
+          <a class="footer-cta" href="#pesan">
+            Ajukan Demo
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Hero Nelayan</p>
+      </div>
+    </footer>
+
+    <script src="script.js?v=modern-1"></script>
+  </body>
+</html>
